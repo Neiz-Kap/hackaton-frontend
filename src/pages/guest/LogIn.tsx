@@ -1,4 +1,4 @@
-import BlackEmployee from '@/assets/negr.jpg'
+import BlackEmployee from '@/assets/employee.jpg'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'

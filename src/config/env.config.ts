@@ -11,4 +11,3 @@ export const envConfig = {
   apiVideoUrl: env.VITE_VIDEO_BACKEND_URL,
 }
 
-console.debug(envConfig)

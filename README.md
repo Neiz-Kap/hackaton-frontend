@@ -1,140 +1,69 @@
-[![CodeGuide](/codeguide-backdrop.svg)](https://codeguide.dev)
+# Call-Center Wellbeing Platform: Frontend
 
-# CodeGuide Vite + Supabase Starter
+Web platform for call centers that helps operators manage work-related stress, built during a hackathon.
+Supervisors see how employees are doing across sessions; employees get stress-relief techniques and tests.
 
-A modern web application starter template built with Vite and React, featuring a beautiful UI and Supabase integration.
+> The UI is in Russian; code and docs are in English.
 
-## Tech Stack
+## The problem
 
-- **Framework:** [Vite](https://vitejs.dev/) + [React](https://react.dev/)
-- **Database:** [Supabase](https://supabase.com/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
-- **Data Management:** [TanStack Query](https://tanstack.com/query)
-- **Form Handling:** [React Hook Form](https://react-hook-form.com/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **Validation:** [Zod](https://zod.dev/)
+Call-center work is high-pressure: operators handle emotionally charged calls back to back, and burnout is common.
+Supervisors rarely see stress building up until it affects performance or turnover.
 
-## Prerequisites
+## The solution
 
-Before you begin, ensure you have the following:
+A role-based dashboard that combines work sessions with stress monitoring and countermeasures:
 
-- Node.js 18+ installed
-- A [Supabase](https://supabase.com/) account for database
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
+- onboarding flow (registration steps, organisation selection) and authentication;
+- employee and work-session management for supervisors;
+- per-employee stress views with audio, video and test results;
+- room / call views for live sessions;
+- a test playground and a personal cabinet for employees;
+- light and dark themes.
 
-## Getting Started
+## Key decisions
 
-1. **Clone the repository**
+- **Client-side state split by concern.** Server data through TanStack Query hooks (`src/hooks/api`), local state
+  in small Zustand stores (`src/stores`).
+- **Typed API layer.** One module per backend resource (`src/lib/api`: employee, organization, stress) behind typed
+  hooks.
+- **Route-based code splitting.** Pages are loaded lazily through React Router 7 (`src/lib/router`); protected
+  routes are wrapped in a `ProtectedRoute` guard.
+- **Validated forms.** `react-hook-form` with Zod schemas, including the multi-step registration.
+- **Configuration through the environment.** Backend URLs come from `VITE_*` variables; no secrets in the repository.
+- **Component foundation.** shadcn/ui on Radix primitives with Tailwind CSS.
 
-   ```bash
-   git clone <repository-url>
-   cd codeguide-vite-supabase
-   ```
+## Stack
 
-2. **Install dependencies**
+React 18 · TypeScript · Vite · React Router 7 · TanStack Query / Table · Zustand · react-hook-form · Zod ·
+Tailwind CSS · shadcn/ui (Radix) · Recharts · Framer Motion
 
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
+## Quick start
 
-3. **Environment Variables Setup**
+Requires Node.js 18+ and pnpm.
 
-   - Copy the `.env.example` file to `.env`:
-     ```bash
-     cp .env.example .env
-     ```
-   - Fill in the environment variables in `.env` (see Configuration section below)
-
-4. **Start the development server**
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
-
-5. **Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.**
-
-## Configuration
-
-### Supabase Setup
-
-1. Go to [Supabase Dashboard](https://app.supabase.com/)
-2. Create a new project
-3. Go to Project Settings > API
-4. Copy the `Project URL` as `VITE_SUPABASE_URL`
-5. Copy the `anon` public key as `VITE_SUPABASE_ANON_KEY`
-
-## Environment Variables
-
-Create a `.env` file in the root directory with the following variables:
-
-```env
-# Supabase
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```sh
+pnpm install
+cp .env.example .env    # fill in the backend URLs
+pnpm dev                # Vite dev server
 ```
 
-## Features
+| Variable | Purpose |
+|---|---|
+| `VITE_BACKEND_URL` | Main backend API |
+| `VITE_AUDIO_BACKEND_URL` | Audio analysis service |
+| `VITE_VIDEO_BACKEND_URL` | Video analysis service |
 
-- 📦 Supabase Database Integration
-- 🎨 Modern UI with Tailwind CSS and Radix UI
-- 🚀 Fast Development with Vite
-- 🔄 Data Fetching with TanStack Query
-- 📱 Responsive Design
-- 🎭 Beautiful Animations with Framer Motion
-- 📝 Type-Safe Forms with React Hook Form and Zod
-
-## Project Structure
-
-```
-codeguide-vite-supabase/
-├── src/                # Source files
-│   ├── components/    # React components
-│   ├── lib/          # Utility functions
-│   ├── hooks/        # Custom hooks
-│   └── types/        # TypeScript types
-├── public/            # Static assets
-└── documentation/     # Generated documentation from CodeGuide
+```sh
+pnpm build      # type-check and production build
+pnpm lint       # ESLint
 ```
 
-## Available Scripts
+## Project layout
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run lint` - Run ESLint
-- `npm run preview` - Preview production build
-
-## Documentation Setup
-
-To implement the generated documentation from CodeGuide:
-
-1. Create a `documentation` folder in the root directory:
-
-   ```bash
-   mkdir documentation
-   ```
-
-2. Place all generated markdown files from CodeGuide in this directory:
-
-   ```bash
-   # Example structure
-   documentation/
-   ├── project_requirements_document.md
-   ├── app_flow_document.md
-   ├── frontend_guideline_document.md
-   └── backend_structure_document.md
-   ```
-
-3. These documentation files will be automatically tracked by git and can be used as a reference for your project's features and implementation details.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+| Path | Contents |
+|---|---|
+| `src/pages/` | `guest/` (login, registration) and `auth/` (dashboard pages) |
+| `src/components/` | `dashboard/` feature components, `ui/` shadcn primitives |
+| `src/lib/` | API clients, router, constants, types |
+| `src/stores/`, `src/hooks/` | Zustand stores and data hooks |

@@ -1,4 +1,4 @@
-import BlackEmployee from '@/assets/negr.jpg'
+import BlackEmployee from '@/assets/employee.jpg'
 import { employeeAPI } from '@/lib/api/employee.api'
 import { organizationAPI } from '@/lib/api/organization.api'
 import { AppRoutes } from '@/lib/types'
